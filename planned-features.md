@@ -36,6 +36,35 @@ Rule myRule()
 
 But all my attempts so far have failed at sharing the context appropriately...
 
+### Eliminate proxies when they are not needed
+
+Example [here](http://users.parboiled.org/CharRange-some-generated-code-looks-bizarre-td4024296.html).
+
+We need to figure out a method visitor to eliminate these dead code paths. This will make for thinner parser.
+
+And also...
+
+### Create caches at construction time, not runtime
+
+From the post above you can see that a `Map` is created _by the rule itself_ if it does not exist:
+
+```java
+public class GeneratedParser<V>
+{
+    private Map<X, Rule> cache$myRule();
+
+    // ...
+    Rule myRule(X argument)
+    {
+        if (cache$myRule == null)
+            cache$myRule = new HashMap<X, Rule>();
+        // etc
+    }
+}
+```
+
+This is one thing we can very well get rid of by just creating these in the constructor -- and make cache variables `final` while we are at it.
+
 ## Very advanced stuff...
 
 ### Java 7 and `invokedynamic`
