@@ -1,6 +1,6 @@
 ## First of all...
 
-There is a lot of [c(h)ore stuff to do]!
+There is a lot of [[c(h)ore stuff to do]]!
 
 ## (nearly) Basic stuff
 
