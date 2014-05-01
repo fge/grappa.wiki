@@ -13,6 +13,14 @@ In other (rather more crude) words: what you don't understand you can't explain.
 
 So there, good documentation is planned and _will_ be done, however much time it takes.
 
+## Tests
+
+There are a great many components which are not really tested the way they should.
+
+For instance, testing `MatcherVisitor`s interactions with `Matcher`s, `RuleMethodProcessor` transformations, parsing errors, etc etc.
+
+But the hardest part will be...
+
 ## Remove all `String` based testing!
 
 And there is a LOT of it:
