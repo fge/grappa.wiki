@@ -6,4 +6,3 @@ You can visit these pages:
 
 * [[how it works]];
 * [[planned features]];
-* [[current status]].
