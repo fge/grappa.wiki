@@ -5,4 +5,5 @@
 You can visit these pages:
 
 * [[how it works]];
-* [[planned features]].
+* [[planned features]];
+* [[current status]].
