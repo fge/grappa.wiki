@@ -4,18 +4,18 @@ There is a lot of [[c(h)ore stuff to do]]!
 
 ## (nearly) Basic stuff
 
-### More base rules
+### More base rules (DONE)
 
 Right now there are no such basic rules as `digit()`, `asciiLetters()` or `ws()` (for whitespace) defined! This is rather painful since it means you have to write them all each time.
 
-The plan is to add all rules defined by [section 1, appendix B of RFC 5234](https://tools.ietf.org/html/rfc5234#appendix-B.1), since they are very, very widely used (among others in other RFCs).
+The plan is to add all rules defined by [section 1, appendix B of RFC 5234](https://tools.ietf.org/html/rfc5234#appendix-B.1), since they are very, very widely used (among others in other RFCs). **Implemented**.
 
-And also a `join()` rule:
+And also a `join()` rule (**implemented**):
 
 ```java
-join(rule()).with(joiningRule()).times(3);
-join(rule()).with(joiningRule()).atLeast(3);
-join(rule()).with(joiningRule()).times(4, 9);
+join(rule()).using(joiningRule()).times(3);
+join(rule()).using(joiningRule()).min(3);
+join(rule()).using(joiningRule()).times(4, 9);
 // etc
 ```
 
