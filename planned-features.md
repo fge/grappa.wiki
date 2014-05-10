@@ -19,7 +19,19 @@ join(rule()).using(joiningRule()).times(4, 9);
 // etc
 ```
 
-Those are the basics. Maybe some more Unicode related rules would be nice as well -- though what would be supported would depend on your JVM. Still, could be useful...
+### More Unicode related rules
+
+Grappa now has the ability to match Unicode code points or code point ranges. Research the possibility of including rules matching code points which are in a given Unicode block.
+
+Note that this would be dependent on what Unicode blocks the JVM supports. See [`Character.UnicodeBlock`](http://docs.oracle.com/javase/8/docs/api/java/lang/Character.UnicodeBlock.html).
+
+### Using a Bloom filter for multiple string matching
+
+The current implementation of the dedicated `FirstOfStringMatcher` is quite unfathomable. Modifying this code would be too long.
+
+There is however a very nice, alternative solution: using Guava's [`BloomFilter`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/hash/BloomFilter.html). A Bloom filter is very, very fast at what it does -- telling whether an input is definitely not in the set or might be in the set.
+
+The default probability of a false positive is 3% however; that's quite low. Maybe make that 10, 15%? Will have to be tested.
 
 ## Advanced stuff
 
