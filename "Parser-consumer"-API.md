@@ -61,7 +61,7 @@ public class MyParser
      *
      * where "match" is the result of "someRule"
      */
-    @ConsumedBy(consumer = "myConsumer", name = "myValue")
+    @ConsumedBy(consumer = "myConsumer", name = "someValue")
     Rule someRule()
     {
         return sequence(rule1(), rule2());
