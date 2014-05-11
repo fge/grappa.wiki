@@ -31,7 +31,7 @@ public final class MyBuildingClass
     @Consumes("someValue")
     public void setSomeValue(final String someValue)
     {
-        this.someValue = somValue;
+        this.someValue = someValue;
     }
 
     // etc
