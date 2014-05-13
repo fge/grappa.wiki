@@ -25,13 +25,11 @@ Grappa now has the ability to match Unicode code points or code point ranges. Re
 
 Note that this would be dependent on what Unicode blocks the JVM supports. See [`Character.UnicodeBlock`](http://docs.oracle.com/javase/8/docs/api/java/lang/Character.UnicodeBlock.html).
 
-### Using a Bloom filter for multiple string matching
+### Using a Bloom filter for multiple string matching (ABANDONED)
 
-The current implementation of the dedicated `FirstOfStringMatcher` is quite unfathomable. Modifying this code would be too long.
+Tested and implemented (in [grappa-support](https://github.com/parboiled1/grappa-support)), but performance tests are abysmal; looks like a bloom filter only really works well if your initial data set is huge, but this is not our case.
 
-There is however a very nice, alternative solution: using Guava's [`BloomFilter`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/hash/BloomFilter.html). A Bloom filter is very, very fast at what it does -- telling whether an input is definitely not in the set or might be in the set.
-
-The default probability of a false positive is 3% however; that's quite low. Maybe make that 10, 15%? Will have to be tested.
+Instead, a [trie matcher](http://en.wikipedia.org/wiki/Trie) has been implemented, and it is very, very fast -- more so than the existing `FirstOfStringsMatcher`.
 
 ## Advanced stuff
 
