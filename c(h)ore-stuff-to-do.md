@@ -30,3 +30,5 @@ And there is a LOT of it:
 * positional error messages...
 
 It _was_ the same story with parser statistics, but since them I have fixed that! All this other stuff needs to be done nevertheless.
+
+**80% done**. What is left is no fun at all though: bytecode dumps :/ (also parse errors but this will be easier to deal with)
