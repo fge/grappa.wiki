@@ -31,6 +31,10 @@ Tested and implemented (in [grappa-support](https://github.com/parboiled1/grappa
 
 Instead, a [trie matcher](http://en.wikipedia.org/wiki/Trie) has been implemented, and it is very, very fast -- more so than the existing `FirstOfStringsMatcher`.
 
+### Trees: use Guava's [`TreeTraverser`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/collect/TreeTraverser.html)
+
+There is a lot of tree traversal code. Instead of reinventing the wheel, why not reuse an existing implementation?
+
 ## Advanced stuff
 
 ### "Fluent" rule building; easier to consume values
