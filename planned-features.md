@@ -4,51 +4,21 @@ There is a lot of [[c(h)ore stuff to do]]!
 
 ## (nearly) Basic stuff
 
-### More base rules (DONE)
-
-Right now there are no such basic rules as `digit()`, `asciiLetters()` or `ws()` (for whitespace) defined! This is rather painful since it means you have to write them all each time.
-
-The plan is to add all rules defined by [section 1, appendix B of RFC 5234](https://tools.ietf.org/html/rfc5234#appendix-B.1), since they are very, very widely used (among others in other RFCs). **Implemented**.
-
-And also a `join()` rule (**implemented**):
-
-```java
-join(rule()).using(joiningRule()).times(3);
-join(rule()).using(joiningRule()).min(3);
-join(rule()).using(joiningRule()).times(4, 9);
-// etc
-```
-
 ### More Unicode related rules
 
 Grappa now has the ability to match Unicode code points or code point ranges. Research the possibility of including rules matching code points which are in a given Unicode block.
 
 Note that this would be dependent on what Unicode blocks the JVM supports. See [`Character.UnicodeBlock`](http://docs.oracle.com/javase/8/docs/api/java/lang/Character.UnicodeBlock.html).
 
-### Using a Bloom filter for multiple string matching (ABANDONED)
+### Use Guava's [`TreeTraverser`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/collect/TreeTraverser.html)
 
-Tested and implemented (in [grappa-support](https://github.com/parboiled1/grappa-support)), but performance tests are abysmal; looks like a bloom filter only really works well if your initial data set is huge, but this is not our case.
+A lot of static utility methods are just tree walkers; but Guava already has this covered for us, so we might just as well use it. What's more, the code will be cleaner as a result, which is always a bonus.
 
-Instead, a [trie matcher](http://en.wikipedia.org/wiki/Trie) has been implemented, and it is very, very fast -- more so than the existing `FirstOfStringsMatcher`.
+### Interface for formatting different parsing productions
 
-### Trees: use Guava's [`TreeTraverser`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/collect/TreeTraverser.html)
-
-There is a lot of tree traversal code. Instead of reinventing the wheel, why not reuse an existing implementation?
+Right now there is `Formatter<T>` but it is only limited to string outputs. Change that for `Formatter<T, O>` with `O` being the production of that formatter -- which may be `String`.
 
 ## Advanced stuff
-
-### "Fluent" rule building; easier to consume values
-
-I have attempted it but have failed so far. It would be nice to be able to do stuff like this:
-
-```java
-Rule myRule()
-{
-    return store(some(), rules(), here()).into(someConsumer);
-}
-```
-
-But all my attempts so far have failed at sharing the context appropriately...
 
 ### Eliminate proxies when they are not needed
 
