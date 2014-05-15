@@ -47,7 +47,18 @@ Grappa has new rules not present in parboiled:
 * Unicode matchers: you can match a single code point (`unicodeChar()`) or a range of code points (`unicodeRange()`);
 * all rules (lowercased) defined by [RFC 5234, Appendix B, section 1](https://tools.ietf.org/html/rfc5234#appendix-B.1) are present, except for `LWSP`. This means you have `digit()`, `alpha()`, etc;
 * `trie()`: this new rule uses a [trie](http://en.wikipedia.org/wiki/Trie) to match one string among many; for instance `trie("Alice", "Bob", "Fred")`; note that it will always find the longest match: `trie("do", "double")` will find `double` in `doubles`, not `do`;
-* `join()`: this is a general joining rule allowing all combinations of repetitions; note that the joining rule should not match an empty string: if it does, you will get an exception at runtime. Example: `join(joinedRule()).using(joiningRule()).times(2, 10)`.
+* `join()`: this is a general joining rule allowing all combinations of repetitions; note that the joining rule should not match an empty string: if it does, you will get an exception at runtime.
+
+Example usage of `join()`: let us say you parse a JSON Array; you have a clear separator which is the comma (`,`), with JSON values inbetween. Provided you have the appropriate rules, here is how you would match a JSON array:
+
+```java
+Rule jsonArray()
+{
+    return sequence('[', join(jsonValue()).using(',').min(0), ']');
+}
+```
+
+This will even match empty arrays. Whitespaces etc not accounted for but they can be inserted with little effort.
 
 ## The code in general
 
