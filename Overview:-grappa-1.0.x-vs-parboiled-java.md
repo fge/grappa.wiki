@@ -24,6 +24,10 @@ Grappa depends on [Guava](https://code.google.com/p/guava-libraries/) (version 1
 
 The ASM dependency has been updated from 4.x to 5.x; what is more, the dependency is on `asm-debug-all` instead of "non debug" versions of ASM: this allows for much easier debugging.
 
+### `CharSequence` support for input buffers
+
+This means you can use Grappa to parse `CharBuffer`s, but also very large text files using [largetext](https://github.com/fge/largetext).
+
 ## Grammars
 
 ### Full parboiled compatibility
