@@ -84,3 +84,19 @@ public MyParser<V>
 In this case, when the `delegating` rule byte code is generated, it will first generate a proxy for `delegate`; this proxy will be unwrapped and `delegate` will be replaced with the unwrap only when the time comes.
 
 If I understand indy (`invokedynamic`'s "nickname") correctly, proxies can be replaced with indy.
+
+### Collapse/factorize the rule tree
+
+Basically, if you have:
+
+```java
+sequence('a', 'b')
+```
+
+this can be collapsed to:
+
+```java
+string("ab")
+```
+
+Of course, there are actions to think about... But actions are not factorizable.
