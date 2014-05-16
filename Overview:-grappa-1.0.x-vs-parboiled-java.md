@@ -34,11 +34,11 @@ This means you can use Grappa to parse `CharBuffer`s, but also very large text f
 
 Grappa 1.0.x is fully backwards-compatible with parboiled. All your grammars written for parboiled should work out of the box with Grappa, with no modifications. Any custom actions you may have written etc should also work.
 
-If this isn't the case, this is a bug, and yours truly asks you to [open an issue](https://github.com/parboiled1/grappa/issues).
+If this isn't the case, this is a bug, and yours truly asks that you [open an issue](https://github.com/parboiled1/grappa/issues).
 
 Note however that all basic rules which were defined in parboiled are deprecated in order to be compliant with Java naming conventions; that is, `FirstOf` is now `firstOf` etc. Other than that, the new rules work exactly the same.
 
-Again, if this isn't the case, this is a bug, and yours truly asks you to [open an issue](https://github.com/parboiled1/grappa/issues).
+Again, if this isn't the case, this is a bug, and yours truly asks that you [open an issue](https://github.com/parboiled1/grappa/issues).
 
 ### New rules
 
