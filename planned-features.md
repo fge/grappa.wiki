@@ -49,6 +49,16 @@ public class GeneratedParser<V>
 
 This is one thing we can very well get rid of by just creating these in the constructor -- and make cache variables `final` while we are at it.
 
+### Get rid of the "action needs to be second rule or more in a sequence"
+
+I am not sure how to approach this one; but it is a very frustrating point, in that it prevents, most of the time, the creation of fluent rule building. I've had the devil's own job creating `join()` for instance.
+
+This requires a deep plunge into bytecode generation to see how all this is done and why this error appears in the first place... Not simple at all.
+
+### An `InputBuffer` over a `Reader`
+
+Yep, there is no such stuff at the moment. Requires waiting for the appropriate number of characters etc; but fortunately [I have prior experience with that](https://github.com/fge/largetext).
+
 ## Very advanced stuff...
 
 ### Java 7 and `invokedynamic`
