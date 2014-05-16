@@ -28,6 +28,12 @@ The ASM dependency has been updated from 4.x to 5.x; what is more, the dependenc
 
 This means you can use Grappa to parse `CharBuffer`s, but also very large text files using [largetext](https://github.com/fge/largetext).
 
+### Event-driven parsing
+
+Grappa provides another mechanism for managing parser rule outputs in addition to the value stack, actions and `Var`s: you can now trigger events on the inputs you choose.
+
+All this requires is that you write an event class and listener class; see [here](http://parboiled1.github.io/grappa/api/com/github/parboiled1/grappa/event/package-summary.html) for more details.
+
 ## Grammars
 
 ### Full parboiled compatibility
