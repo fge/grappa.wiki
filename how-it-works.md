@@ -23,7 +23,9 @@ public class MyParser
 }
 ```
 
-So, first things first... How do you create a parser?
+So, first things first... 
+
+### How do I create a parser?
 
 Like this:
 
@@ -51,10 +53,12 @@ What this method does is create a _subclass of your parser class_; for instance,
 
 The process by which this class is created is very, very low level: it consists, in its entirety, of **bytecode inspections and transformations**. 
 
-Yes, your eyes didn't deceive you. Now, how is this all done? Well, parboiled wouldn't let you know! However, [Grappa does](http://parboiled1.github.io/grappa/api/org/parboiled/transform/process/package-summary.html)...
+Yes, your eyes didn't deceive you. Now, how is this all done? Well, parboiled didn't document this! However, [Grappa does](http://parboiled1.github.io/grappa/api/org/parboiled/transform/process/package-summary.html)...
 
-Not that it explains much, does it? ;) At this moment, the only relevant advice is to "Use The Source, Luke(tm)", and this also applies to yours truly.
+Not that it explains much, does it? ;) So, here is a quick overview:
 
-But the fact is: it Just Works(tm). So, let us continue on with...
+* [ASM](http://asm.ow2.org) is used extensively; it "swallows" your parser class into a [`ParserClassNode`](http://parboiled1.github.io/grappa/api/org/parboiled/transform/ParserClassNode.html);
+* in turn, the `ParserClassNode` identified a number of [`RuleMethod`s](http://parboiled1.github.io/grappa/api/org/parboiled/transform/RuleMethod.html) (basically, those are all methods in your grammar returning `Rule`s);
+* the bytecode transformation will occur on the rule methods which need to be modified..
+* ... and finally a new instance of your parser is created.
 
-## Running a parser on an input text
