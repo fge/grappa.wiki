@@ -14,9 +14,9 @@ Note that this would be dependent on what Unicode blocks the JVM supports. See [
 
 A lot of static utility methods are just tree walkers; but Guava already has this covered for us, so we might just as well use it. What's more, the code will be cleaner as a result, which is always a bonus.
 
-### Interface for formatting different parsing productions
+### Use Guava's [`EventBus`](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/com/google/common/eventbus/EventBus.html) to help in debugging
 
-Right now there is `Formatter<T>` but it is only limited to string outputs. Change that for `Formatter<T, O>` with `O` being the production of that formatter -- which may be `String`.
+Right now, debugging is done using `System.out.println()`; use events instead. You can easily filter nodes etc with an appropriate enough builder, so that fits right in. You can pause etc.
 
 ## Advanced stuff
 
