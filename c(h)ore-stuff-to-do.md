@@ -1,6 +1,6 @@
-## This is the "no fun" section
+## Word of warning...
 
-I mean it. There is a LOT of stuff which needs to be done which is not necessarily hard, but _very_ time consuming and very _not_ rewarding. Still, it needs to be done.
+When I say "chore", I mean it. Some tasks listed here are not necessarily hard, but _very_ time consuming and very _not_ rewarding. Still, all of them need to be done.
 
 ## Javadoc
 
