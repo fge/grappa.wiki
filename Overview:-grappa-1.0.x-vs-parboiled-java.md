@@ -1,6 +1,6 @@
 ## Introduction
 
-This page is an (hopefully not biased!) overview of the common features and differences between parboiled-java and grappa 1.0.x. It is a high-level view of the (very technical and sometimes arid) release notes.
+This page is an (hopefully not biased!) overview of the differences (and compatibilities) between parboiled-java and grappa 1.0.x. It is a high-level view of the (very technical and sometimes arid) release notes.
 
 ## Notable changes
 
