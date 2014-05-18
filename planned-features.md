@@ -59,6 +59,10 @@ This requires a deep plunge into bytecode generation to see how all this is done
 
 Yep, there is no such stuff at the moment. Requires waiting for the appropriate number of characters etc; but fortunately [I have prior experience with that](https://github.com/fge/largetext).
 
+### Use [JiteScript](https://github.com/qmx/jitescript) to generate bytecode
+
+Instead of plain ASM, which is hard...
+
 ## Very advanced stuff...
 
 ### Java 7 and `invokedynamic`
@@ -84,6 +88,8 @@ public MyParser<V>
 In this case, when the `delegating` rule byte code is generated, it will first generate a proxy for `delegate`; this proxy will be unwrapped and `delegate` will be replaced with the unwrap only when the time comes.
 
 If I understand indy (`invokedynamic`'s "nickname") correctly, proxies can be replaced with indy.
+
+Great video, with code samples and all: [here](http://www.youtube.com/watch?v=BOOXa06y96A) (by [headius](https://github.com/headius), the author of JRuby)
 
 ### Collapse/factorize the rule tree
 
