@@ -6,17 +6,21 @@ And grappa makes this very easy; not only are raw parsing results directly avail
 
 This page will start with the basics: the parsing context. It will then explain how grappa can help you getting values out of the parser into real Java objects.
 
-## The parsing context
+## The parsing context and the value stack
 
-### What is it
+When your rules run, they will have, at all time, information on the parsing context.
 
-The context is what your parser instance, and therefore your rules will see at runtime; this context consists of three elements:
+Information available include:
 
-* the input text, plus the current offset in the text etc;
-* information about the last match;
-* and, finally, the value stack.
+* the input buffer, in its entierty;
+* the current offset into this buffer;
+* information about the last match.
 
-Note that the value stack has a type parameter. And this type parameter is also the one of your parser class. Therefore you are limited as to what you can store into/retrieve from the stack. 
+And there is also..
+
+### The value stack
+
+A value stack is attached to all contexts. The value stack has a type parameter. And this type parameter is also the one of your parser class. Therefore you are limited as to what you can store into/retrieve from the stack. 
 
 The stack has all classical operations available on a stack, except that the pure manipulation operations all return boolean `true`; therefore, you can do that in a rule:
 
@@ -27,10 +31,41 @@ Rule stackOp()
 }
 ```
 
-From the context itself you can extract:
+### In conclusion...
 
-* the text matched by the immediately preceding rule, and the index range of this match;
-* the current character of the input text; the current index;
-* etc etc.
+The parsing context is the "assembly of parser productions". The value stack happens to be useful sometimes, but ultimately its use is very limited.
 
-In short, this is the "assembly or parser productions".
+Which is why there are other mechanisms. We will start with the lowest level mechanisms up to the highest level ones
+
+## `Var`s
+
+Those are the second mechanism available to use. `Var`s are parameterized and they are basically mutable references.
+
+In order for them to be compatible with rule actions, the basic `Var` operations to set a value, clear one etc all return a boolean.
+
+But themselves are limited: you can only push to them values matching the type parameter you declared.
+
+Which leads us to the following...
+
+### Event based parsing and value builders
+
+And this is really the most efficient way to extract parser values. This is based on three concepts:
+
+* your rules are here to match text, and to ensure the correct flow of matches;
+* you have (generic) `ValueBuilder`s swallowing matches and validating them on the go;
+* you post the result of these `ValueBuilder`s on an event bus;
+* the event bus dispatches the built values.
+
+To demonstrate the power of this concept, let us take a simple example. Say you have a file filled with geographic coordinates; you want to pull them all out to a Java object, which is for instance a `List<Geo>`.
+
+What you do is a following:
+
+* your grammar validates that the file is well formed, but "only" well formed; that is, each line is a series of two digits, separated by a comma, and newlines indicate a new coordinate;
+* you create a `ValueBuilder<Geo>`; on a line, it will swallow the longitude and latitude -- and on each "swallow" it will validate correctness;
+* when a line is fully done, you post this `ValueBuilder<Geo>` to the bus, which will guild the `Geo` object and send it to the listening class.
+
+And you're done!
+
+All you have to do, and this will always be a compromise, will be to define a frontier as to how far your parser goes for validating the result and how far the `ValueBuilder` does.
+
+Note that given the power of parsers, your `ValueBuilder` may, in fact, do nothing at all -- especially if its arguments are string values. The frontier is ultimately up to you to decide.
