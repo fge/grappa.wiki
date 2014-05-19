@@ -30,7 +30,7 @@ public class OuterParser
 
     Rule myRule()
     {
-        return sequence("foo", parser.someRule());
+        return sequence("foo", inner.someRule());
     }
 }
 ```
