@@ -76,7 +76,7 @@ Parboiled was written with Java 5 in mind; grappa is (for version 1.0.x! 2.0.x w
 
 The code is nearly fully annotated with JSR 305 annotations; this allows IDEs or tools supporting them (IDEA, FindBugs, others) to report problems related to these annotations.
 
-Note that unfortunately, the annotation which is by far the most prominent in the code at the moment is `@Nullable`. If you use an IDE which warns on nullable value problems, you will probably get a lot of those if your existing grammars use the stack or `Var`s a lot, since all of these accept or can produce `null`s. This will not change for version 1.0 but it **will** change for version 1.1.
+Note that unfortunately, the annotation which is by far the most prominent in the current code is `@Nullable`. If you use an IDE which warns on nullable value problems, you will probably get a lot of those if your existing grammars use the stack or `Var`s a lot, since all of these accept or can produce `null`s. This will not change for version 1.0 but it **will** change for version 1.1.
 
 ### Much more robust testing
 
