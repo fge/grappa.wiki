@@ -69,3 +69,9 @@ public class IntParser
     }
 }
 ```
+
+### Last but not least: use Guava!
+
+Grappa depends on Guava. This is by design. Some people think that this library is "heavy" in that the size of the jar is over 2 MiB.
+
+But what is 2 MiB today? And especially, what is 2 MiB when you have [all the power of this library at your disposal](http://docs.guava-libraries.googlecode.com/git-history/v17.0/javadoc/index.html)?
