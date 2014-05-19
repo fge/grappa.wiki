@@ -98,5 +98,3 @@ Basically, don't write a 100.000 lines grammar; there's no point! If you have a 
 ### Rule methods are Java methods
 
 Here again, do not hesitate; methods can take arguments, they can have variables, etc etc. The only rule to a rule method is that it must return a `Rule`.
-
-## Example:
