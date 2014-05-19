@@ -40,3 +40,32 @@ Basically, don't write a 100.000 lines grammar; there's no point! If you have a 
 ### Rule methods are Java methods
 
 Here again, do not hesitate; methods can take arguments, they can have variables, etc etc. The only rule to a rule method is that it must return a `Rule`.
+
+They can even make calls to other methods returning booleans in rules themselves. For instance:
+
+```java
+public class IntParser
+    extends EventBusParser<Object>
+{
+    Rule anInt()
+    {
+        return sequence(
+            sequence(optional('-'), oneOrMore(digit())),
+            isInt(match())
+        );
+    }
+
+    /*
+     * Reminder: cannot be private since it is uses in a rule method!
+     */
+    protected final boolean isInt(final String match)
+    {
+        try {
+            Integer.parseInt(match);
+            return true;
+        } catch (NumberFormatException ignored) {
+            return false;
+        }
+    }
+}
+```
