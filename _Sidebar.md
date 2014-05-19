@@ -1,3 +1,3 @@
 [[Parser basics]]
-
-* [[Simple parser examples]]
+[[Design considerations]] (aka "remember, this is Java")
+[[Simple parser examples]]
