@@ -6,11 +6,10 @@ And this is where this page will help you...
 
 ## Brief anatomy of a parser
 
-There are three elements to a parser:
+There are two fundamental elements to a parser:
 
 * the parser class itself;
-* the rule methods (or rules; however, "rule methods" is more appropriate, see below);
-* the context.
+* the rule methods (or rules; however, "rule methods" is more appropriate, see below).
 
 ### The parser class
 
@@ -42,22 +41,4 @@ Rule withBooleanTest()
 }
 ```
 
-### The context
-
-The context is what your parser will see at runtime; this context consists of three elements:
-
-* the input text, plus the current offset in the text etc;
-* information about the last match;
-* and, finally, the value stack.
-
-And this value stack has a type parameter. And this type parameter is also the one of your parser class. Therefore you are limited as to what you can store into/retrieve from the stack. However, this means you can do stuff like this as well:
-
-```java
-// Base parser...
-public abstract BaseValueParser<T extends MyBaseClass>
-    extends EventBusParser<T>
-// Parser for one implementation...
-public class ConcreteValueParser
-    extends BaseValueParser<ConcreteClass>
-// etc
-```
+Note that you can also delegate this boolean test to a method (in this case, however, this method must not be `private`).
