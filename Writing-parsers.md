@@ -48,5 +48,49 @@ The context is what your parser will see at runtime; this context consists of th
 * information about the last match;
 * and, finally, the value stack.
 
-And this value stack has a type parameter. And this type parameter is also the one of your parser class. Therefore you are limited as to what you can store into/retrieve from the stack.
+And this value stack has a type parameter. And this type parameter is also the one of your parser class. Therefore you are limited as to what you can store into/retrieve from the stack. However, this means you can do stuff like this as well:
+
+```java
+// Base parser...
+public abstract BaseValueParser<T extends MyBaseClass>
+    extends EventBusParser<T>
+// Parser for one implementation...
+public class ConcreteValueParser
+    extends BaseValueParser<ConcreteClass>
+// etc
+```
+
+## Design condiserations
+
+### You have limitations to modifiers and visibility
+
+The rules are the following:
+
+* your parser classes cannot be `final`; you can create inner parser classes, but they have another limitations: they cannot be `private`;
+* your rule methods cannot be `private` or `final`;
+* instance variables you wish to use in rules cannot be `private`.
+
+The reason is that when you create a parser, what you obtain is a _subclass_ of your original parser. See [[here|how it works]] for more details.
+
+### Keep your parsers small
+
+Parsers are Java classes; you can inherit them, and even use other parsers in parsers. Do not hesitate to split!
+
+This works fine, for instance:
+
+```java
+public class OuterParser
+    extends EventBusParser<Object>
+{
+    protected final InnerParser inner
+        = Parboiled.createParser(InnerParser.class);
+
+    Rule myRule()
+    {
+        return sequence("foo", parser.someRule());
+    }
+}
+```
+
+Basically, don't write a 100.000 lines grammar; there's no point! If you have a whole programming language to parse, for instance, you can make one parser for a variable, another for literal values etc etc, and use them in one "main" parser.
 
