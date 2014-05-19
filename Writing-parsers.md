@@ -62,7 +62,7 @@ public class ConcreteValueParser
 
 ## Design condiserations
 
-### You have limitations to modifiers and visibility
+### Limitations to modifiers and visibility
 
 The rules are the following:
 
@@ -97,31 +97,6 @@ Basically, don't write a 100.000 lines grammar; there's no point! If you have a 
 
 ### Rule methods are Java methods
 
-Here again, do not hesitate; methods can take arguments, they can have variables, etc etc; this, for instance, while contrieved, works fine:
+Here again, do not hesitate; methods can take arguments, they can have variables, etc etc. The only rule to a rule method is that it must return a `Rule`.
 
-```java
-Rule myRule(final int i)
-{
-    final int j = System.currentTimeMillis() % 30;
-    return nTimes(i + j, digit());
-}
-```
-
-Also, if you remember, you can use boolean expressions in some rules; the evaluation of a method which returns a boolean is an expression as well, so this works too:
-
-```java
-Rule mustBeAnInt()
-{
-    return sequence(sequence(optional('-'), oneOrMore(digit())), isInt(match()));
-}
-
-protected final boolean isInt(final String match)
-{
-    try {
-        Integer.parseInt(match);
-        return true;
-    } catch (NumberFormatException ignored) {
-        return false;
-    }
-}
-```
+## Example:
