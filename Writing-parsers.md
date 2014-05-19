@@ -1,6 +1,8 @@
 ## Introduction
 
-This page is meant as a quick guide to help you write parsers. It is by no means a complete guide, but it will guide you through the basics of it.
+This page is meant as an introduction to the concepts you should know about parsers; you could of course jump directly to the examples either [[here|Simple parser examples]] or on [the dedicated project](https://github.com/parboiled1/grappa-examples), but you may not understand why parsers are written this way.
+
+And this is where this page will help you..
 
 ## Brief anatomy of a parser
 
