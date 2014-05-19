@@ -1,4 +1,4 @@
 [[Parser basics]]  
-[[Extracting parsing results]]
+[[Extracting parsing results]]  
 [[Design considerations]] (aka "remember, this is Java")  
 [[Simple parser examples]]
