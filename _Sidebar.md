@@ -1,3 +1,3 @@
-[[Writing parsers]]
+[[Parser basics]]
 
 * [[Simple parser examples]]
