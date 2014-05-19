@@ -66,9 +66,10 @@ public class ConcreteValueParser
 
 The rules are the following:
 
-* your parser classes cannot be `final`; you can create inner parser classes, but they have another limitations: they cannot be `private`;
+* your parser classes cannot be `final`; inner parser classes cannot be `private`;
 * your rule methods cannot be `private` or `final`;
-* instance variables you wish to use in rules cannot be `private`.
+* methods you wish to use as boolean expressions in rules cannot be `private` (but they _can_ be `final`);
+* instance variables you wish to use in rules cannot be `private` (but they _can_ be `final`).
 
 The reason is that when you create a parser, what you obtain is a _subclass_ of your original parser. See [[here|how it works]] for more details.
 
@@ -94,3 +95,33 @@ public class OuterParser
 
 Basically, don't write a 100.000 lines grammar; there's no point! If you have a whole programming language to parse, for instance, you can make one parser for a variable, another for literal values etc etc, and use them in one "main" parser.
 
+### Rule methods are Java methods
+
+Here again, do not hesitate; methods can take arguments, they can have variables, etc etc; this, for instance, while contrieved, works fine:
+
+```java
+Rule myRule(final int i)
+{
+    final int j = System.currentTimeMillis() % 30;
+    return nTimes(i + j, digit());
+}
+```
+
+Also, if you remember, you can use boolean expressions in some rules; the evaluation of a method which returns a boolean is an expression as well, so this works too:
+
+```java
+Rule mustBeAnInt()
+{
+    return sequence(sequence(optional('-'), oneOrMore(digit())), isInt(match()));
+}
+
+protected final boolean isInt(final String match)
+{
+    try {
+        Integer.parseInt(match);
+        return true;
+    } catch (NumberFormatException ignored) {
+        return false;
+    }
+}
+```
