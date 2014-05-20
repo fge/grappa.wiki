@@ -1,3 +1,7 @@
+## This page is obsolete
+
+The todo list is now in the form of issues; see all issues opened as questions and/or enhancements ([direct link](https://github.com/parboiled1/grappa/issues?labels=planned&state=open))
+
 ## First of all...
 
 There is a lot of [[c(h)ore stuff to do]]!
