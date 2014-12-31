@@ -26,4 +26,5 @@ Like `BooleanVar`, etc.
 
 ### Get rid of the current error recovery parse runner
 
-Branch `topic/norecovery`.
+Branch `topic/norecovery`. DONE.
+
