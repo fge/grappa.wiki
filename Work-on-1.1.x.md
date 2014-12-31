@@ -14,6 +14,10 @@ Right now, instantiation of a parse runner is pretty specific. Get rid of these 
 
 For this, there is a need to get rid of the current error recovering parse runner.
 
+### Rework error reporting
+
+For this, ReportingParseRunner needs to be gone. It performs _two more runs_ needlessly.
+
 ### No string-based tests anymore
 
 Obvious. But not obvious to do...
@@ -28,3 +32,6 @@ Like `BooleanVar`, etc.
 
 Branch `topic/norecovery`. DONE.
 
+### Get rid of `ReportingParseRunner`
+
+Branch `topic/noreporting`.
