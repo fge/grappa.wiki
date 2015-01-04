@@ -6,26 +6,12 @@ Since the work is, right now, in its infant stage, expect this page to change of
 
 ## Goals
 
-### Unify the parse runner API
+### Null not allowed in Vars, or ValueStack
 
-Right now, instantiation of a parse runner is pretty specific. Get rid of these specificities.
+Obvious.
 
-### Rework error recovery
+### Complete rework of parsing even reports
 
-For this, there is a need to get rid of the current error recovering parse runner.
+The fact that three different ParseRunner classes exist, and that one of them does not even collect errors, is a royal pain. It makes the code messy and the API usage far from being obvious.
 
-### Rework error reporting
-
-For this, ReportingParseRunner needs to be gone. It performs _two more runs_ needlessly.
-
-### No string-based tests anymore
-
-Obvious. But not obvious to do...
-
-### Specialized primite versions of `Var`
-
-Like `BooleanVar`, etc.
-
-## Work in progress
-
-TODO...
+Rework all that part.
