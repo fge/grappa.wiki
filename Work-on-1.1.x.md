@@ -28,10 +28,4 @@ Like `BooleanVar`, etc.
 
 ## Work in progress
 
-### Get rid of the current error recovery parse runner
-
-Branch `topic/norecovery`. DONE.
-
-### Get rid of `ReportingParseRunner`
-
-Branch `topic/noreporting`.
+TODO...
