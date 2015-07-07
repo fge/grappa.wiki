@@ -56,7 +56,7 @@ public class IntParser
     }
 
     /*
-     * Reminder: cannot be private since it is uses in a rule method!
+     * Reminder: cannot be private since it is used in a rule method!
      */
     protected final boolean isInt(final String match)
     {
