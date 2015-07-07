@@ -12,7 +12,7 @@ When your rules run, they will have, at all time, information on the parsing con
 
 Information available include:
 
-* the input buffer, in its entierty;
+* the input buffer, in its entirety;
 * the current offset into this buffer;
 * information about the last match.
 
@@ -39,7 +39,7 @@ Which is why there are other mechanisms. We will start with the lowest level mec
 
 ## `Var`s
 
-Those are the second mechanism available to use. `Var`s are parameterized and they are basically mutable references.
+Those are the second mechanism available to use. `Var`s are parametrized and they are basically mutable references.
 
 In order for them to be compatible with rule actions, the basic `Var` operations to set a value, clear one etc all return a boolean.
 
