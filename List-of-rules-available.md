@@ -5,6 +5,8 @@ This page lists the available rules in two parts:
 * rules to match text in the input;
 * actions (stack manipulations).
 
+Rules are further classified into rules which are terminal (ie, they do not delegate to any other rule) or composite (ie, they delegate their real matching to other rules and determine success according to the output of their subrules).
+
 ## Matching text
 
 ### Characters and code points
@@ -24,3 +26,7 @@ Those rules will match a single character or code point. Note that when a charac
 | `cr` | `cr()` | Matches CR, ie `\r` |
 | `lf` | `lf()` | Matches LF, ie `\n` |
 | `wsp` | `wsp()` | Matches either a space or a tab (`\t`) |
+| `alpha` | `alpha()` | Matches letters defined by ASCII (a to z, A to Z) |
+| `digit` | `digit()` | Matches digits defined by ASCII (0 to 9) |
+| `bit` | `bit()` | Matches 0 or 1 |
+| `asciiChars` | `asciiChars()` | Matches all ASCII characters except for the NUL character, ie 0x01 to 0x7f |
