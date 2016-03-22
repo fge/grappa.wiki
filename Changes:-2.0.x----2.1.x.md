@@ -1,10 +1,8 @@
 ## `InputBuffer` now implements `CharSequence` -- to the letter
 
-This has a few important consequences:
+This has the important consequence that `.charAt()` now throws an `IndexOutOfBoundsException` on an invalid index (therefore, `Context`'s `.getCurrentChar()` as well).
 
-### `.charAt()` now throws an `IndexOutOfBoundsException` on an invalid index
-
-Parboiled, and up to grappa 2.0.x, had a `.charAt()` method which confusingly returned 0xffff if ever the index specified was greater than (or equal to) the underlying text length.
+Historically, Parboiled, and up to grappa 2.0.x, had a `.charAt()` method which confusingly returned 0xffff if ever the index specified was greater than (or equal to) the underlying text length.
 
 Not anymore. This method now obeys the `CharSequence` contract, and specifying an invalid index will throw an exception.
 
