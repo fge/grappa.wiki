@@ -17,3 +17,9 @@ This was prompted by [grappa-formal](https://github.com/ChrisBrenton/grappa-form
 In this package, the source code of a parser is generated from a formal grammar, then compiled. However, this compilation generated a class which is not in the classloaders available at runtime.
 
 Code now exists to be able to add one classloader (or more) to the parser generation process, and obtain a valid instance of a parser generated at runtime from one such classloader.
+
+## API changes
+
+* There is no more `ListeningParser` nor `ValueBuilder`. All of these have been replaced with a much more simple  `EventBusParser`.
+* There is no more `ListeningParseRunner`. The base `ParseRunner` has everything that `ListeningParseRunner` had.
+* `ParseRunnerListener` has been renamed to `ParseEventListener`.
