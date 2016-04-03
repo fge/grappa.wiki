@@ -1,3 +1,18 @@
+## Java 8 required; Java 8 bytecode emitted
+
+This is 2016!
+
+**However:** due to limitations in code generation, lambdas cannot be used as actions... Currently, an attempt at doing so will generate an `IllegalAccessError`. This is due to the fact that `invokedynamic` is not visited -- yet.
+
+## `ParseResult` declares success if and only if all the input is matched
+
+Prior to this version, a run would be declared a success even if the input was only partially matched. For instance, if you had a parser which matched, say, a sequence of `a`s, then running against input `aaab` would return a success.
+
+Not anymore. In this situation, the run is now declared a failure. There are two reasons for this:
+
+* the theory says so: if the chosen rule of your grammar doesn't match the whole input, then it is said that the input does not satisfy the grammar;
+* this behaviour is more logical to the end user.
+
 ## `InputBuffer` now implements `CharSequence` -- to the letter
 
 This has the important consequence that `.charAt()` now throws an `IndexOutOfBoundsException` on an invalid index (therefore, `Context`'s `.getCurrentChar()` as well).
